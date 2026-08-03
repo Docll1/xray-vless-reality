@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  xray:
+    image: teddysun/xray:latest
+    container_name: xray-server
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./xray/config.json:/etc/xray/config.json:ro
+    environment:
+      TZ: Europe/Amsterdam
+    healthcheck:
+      test: ["CMD", "xray", "run", "-test", "-config", "/etc/xray/config.json"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

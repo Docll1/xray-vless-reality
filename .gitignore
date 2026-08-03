@@ -1,0 +1,11 @@
+# Secrets and generated runtime config
+.env
+xray/config.json
+
+# Local delivery notes (link for HR)
+connection.txt
+
+# Leftovers
+*.copy
+*.bak
+*~
